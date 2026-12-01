@@ -1,22 +1,35 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# LomaVPN
 
-# Run and deploy your AI Studio app
+LomaVPN is an Android VPN/DNS-filtering app project built with Kotlin and Jetpack Compose.
 
-This contains everything you need to run your app locally.
+## Current network behavior
 
-View your app in AI Studio: https://ai.studio/apps/3af6c009-44bb-4c9b-a027-e875229980f3
+The current implementation creates an Android TUN interface and handles IPv4 UDP DNS requests on port 53. It supports DNS filtering and forwarding through DNS-over-HTTPS (DoH) or protected UDP DNS.
 
-## Run Locally
+**This version is not yet a full internet VPN tunnel.** It does not currently connect to a remote VPN gateway that carries all internet traffic. Android's VPN interface requires a packet-processing tunnel to a remote gateway for full VPN functionality.
 
-**Prerequisites:**  [Android Studio](https://developer.android.com/studio)
+The app also cannot create mobile data or internet access by itself. A user still needs an active internet connection and a reachable VPN server/service. The project can be used with legitimate free or self-hosted VPN services, subject to their terms and the mobile carrier's plan.
 
+## Security behavior
 
-1. Open Android Studio
-2. Select **Open** and choose the directory containing this project
-3. Allow Android Studio to fix any incompatibilities as it imports the project.
-4. Create a file named `.env` in the project directory and set `GEMINI_API_KEY` in that file to your Gemini API key (see `.env.example` for an example)
-5. Remove this line from the app's `build.gradle.kts` file: `signingConfig = signingConfigs.getByName("debugConfig")`
-6. Run the app on an emulator or physical device
-7. If you have already published your app in AI Studio, please [request upload key reset](https://support.google.com/googleplay/android-developer/answer/9842756#zippy=%2Crequest-an-upload-key-reset) in Google Play Console.
+- DoH mode no longer silently falls back to unencrypted UDP DNS when DoH fails.
+- DNS responses are checked for a matching transaction ID, response flag, opcode, and question count.
+- UDP DNS responses are received from the configured DNS endpoint using a connected socket.
+
+## Build an APK with GitHub Actions
+
+1. Open the repository's **Actions** tab.
+2. Select **Build Android APK**.
+3. Tap **Run workflow** (or wait for a push to relevant source files).
+4. Open the completed run.
+5. In **Artifacts**, download **LomaVPN-debug-apk**.
+6. Extract the downloaded artifact ZIP to get the debug APK.
+
+The debug APK is for testing. It is not a signed Play Store release.
+
+## Android project
+
+- Language: Kotlin
+- UI: Jetpack Compose
+- Min SDK: 24
+- App module: `app`
