@@ -250,27 +250,20 @@ class LomaVpnService : VpnService() {
             return
         }
 
-        val useDoh = settings.protocolMode == TunnelProtocol.DOH_ENCRYPTED &&
-            !profile.dohUrl.isNullOrBlank()
-
-        var usedDoh = false
-        var dnsResponse: ByteArray? = null
-
-        if (useDoh) {
-            dnsResponse = forwardViaDoh(profile.dohUrl!!, requestPacket.payload)
-            if (dnsResponse != null) {
-                usedDoh = true
+        val encryptedMode = settings.protocolMode == TunnelProtocol.DOH_ENCRYPTED
+        val dnsResponse: ByteArray? = if (encryptedMode) {
+            // Do not silently downgrade encrypted DNS to plain UDP on failure.
+            profile.dohUrl?.takeIf { it.isNotBlank() }?.let { endpoint ->
+                forwardViaDoh(endpoint, requestPacket.payload)
             }
-        }
-
-        // Fallback or Fast UDP path using VpnService.protect()
-        if (dnsResponse == null) {
-            dnsResponse = forwardViaProtectedUdp(
+        } else {
+            forwardViaProtectedUdp(
                 dnsPayload = requestPacket.payload,
                 serverIp = profile.primaryDns,
                 serverPort = profile.dnsPort
             )
         }
+        val usedDoh = encryptedMode
 
         val latencyMs = ((System.nanoTime() - startNs) / 1_000_000L).coerceAtLeast(1L)
 
@@ -304,7 +297,7 @@ class LomaVpnService : VpnService() {
                 .build()
             dohClient.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) return null
-                response.body?.bytes()?.takeIf { it.size >= 12 }
+                response.body?.bytes()?.takeIf { isValidDnsResponse(dnsQuery, it) }
             }
         }.getOrNull()
     }
@@ -319,15 +312,31 @@ class LomaVpnService : VpnService() {
                 if (!protect(socket)) return null
                 socket.soTimeout = 3500
                 val addr = InetAddress.getByName(serverIp)
-                val outPacket = DatagramPacket(dnsPayload, dnsPayload.size, addr, serverPort)
+                socket.connect(addr, serverPort)
+                val outPacket = DatagramPacket(dnsPayload, dnsPayload.size)
                 socket.send(outPacket)
 
                 val recvBuf = ByteArray(4096)
                 val inPacket = DatagramPacket(recvBuf, recvBuf.size)
                 socket.receive(inPacket)
-                recvBuf.copyOf(inPacket.length)
+                recvBuf.copyOf(inPacket.length).takeIf { isValidDnsResponse(dnsPayload, it) }
             }
         }.getOrNull()
+    }
+
+    private fun isValidDnsResponse(query: ByteArray, response: ByteArray): Boolean {
+        if (query.size < 12 || response.size < 12 || response.size > 4096) return false
+
+        // DNS transaction ID must match, and the packet must be a response.
+        if (query[0] != response[0] || query[1] != response[1]) return false
+        val queryFlags = ((query[2].toInt() and 0xFF) shl 8) or (query[3].toInt() and 0xFF)
+        val responseFlags = ((response[2].toInt() and 0xFF) shl 8) or (response[3].toInt() and 0xFF)
+        if ((responseFlags and 0x8000) == 0) return false
+        if ((queryFlags and 0x7800) != (responseFlags and 0x7800)) return false
+
+        val queryQuestions = ((query[4].toInt() and 0xFF) shl 8) or (query[5].toInt() and 0xFF)
+        val responseQuestions = ((response[4].toInt() and 0xFF) shl 8) or (response[5].toInt() and 0xFF)
+        return queryQuestions > 0 && queryQuestions == responseQuestions
     }
 
     private fun writeFrame(output: FileOutputStream, frame: ByteArray) {
