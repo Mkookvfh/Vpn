@@ -1,0 +1,6 @@
+{
+  "name": "LomaVPN",
+  "description": "แอพ VPN ฟรีและอุโมงค์ DNS เข้ารหัส (DoH) ปลอดภัย รวดเร็ว ไม่มีค่าใช้จ่าย",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

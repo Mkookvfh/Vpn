@@ -1,0 +1,87 @@
+<resources>
+    <string name="app_name">LomaVPN</string>
+
+    <!-- Navigation -->
+    <string name="nav_connect">เชื่อมต่อ</string>
+    <string name="nav_servers">เซิร์ฟเวอร์</string>
+    <string name="nav_inspector">ทราฟฟิก</string>
+    <string name="nav_settings">ตั้งค่า</string>
+
+    <!-- Connection States -->
+    <string name="status_disconnected">ยังไม่ได้เชื่อมต่อ</string>
+    <string name="status_connecting">กำลังสร้างอุโมงค์ VPN…</string>
+    <string name="status_connected">ป้องกันอยู่ • เข้ารหัสปลอดภัย</string>
+    <string name="status_error">เชื่อมต่อไม่สำเร็จ</string>
+
+    <!-- Connect Screen -->
+    <string name="hero_subtitle_free">VPN อุโมงค์ DNS เข้ารหัสฟรี 100% ไม่ต้องสมัครสมาชิก</string>
+    <string name="btn_connect">แตะเพื่อเชื่อมต่อ</string>
+    <string name="btn_disconnect">แตะเพื่อตัดการเชื่อมต่อ</string>
+    <string name="btn_connecting">กำลังเชื่อมต่อ…</string>
+    <string name="label_virtual_ip">IP จำลอง</string>
+    <string name="label_latency">ค่าหน่วงเวลา</string>
+    <string name="label_download">ข้อมูลรับเข้า</string>
+    <string name="label_upload">ข้อมูลส่งออก</string>
+    <string name="label_queries">คำขอเข้ารหัส</string>
+    <string name="label_blocked">บล็อกโฆษณา</string>
+    <string name="label_ad_shield">บล็อกโฆษณาและตัวติดตาม</string>
+    <string name="label_doh_mode">เข้ารหัส DNS-over-HTTPS (DoH)</string>
+    <string name="label_active_server">โหนดที่ใช้งาน</string>
+    <string name="label_latency_graph">กราฟความเร็วตอบสนองจริง (ms)</string>
+    <string name="label_honest_notice_title">ทำงานผ่าน Android VpnService จริง</string>
+    <string name="label_honest_notice_body">เข้ารหัสคำขอ DNS และกรองตัวติดตามผ่านอุโมงค์ TUN บนเครื่องฟรีตลอดชีพ ไม่เก็บประวัติและไม่เพิ่มแพ็กเกจอินเทอร์เน็ตมือถือ</string>
+
+    <!-- Servers Screen -->
+    <string name="servers_title">โหนดเชื่อมต่อฟรีและโปรไฟล์</string>
+    <string name="btn_test_all_ping">ทดสอบ Ping จริงทั้งหมด</string>
+    <string name="btn_add_profile">เพิ่มโปรไฟล์</string>
+    <string name="btn_import_profile">นำเข้า Config</string>
+    <string name="label_built_in">ฟรีสาธารณะ</string>
+    <string name="label_custom">กำหนดเอง</string>
+    <string name="label_ping_testing">กำลังวัด…</string>
+    <string name="label_ping_untested">ยังไม่วัด</string>
+    <string name="label_ping_unreachable">ไม่ตอบสนอง</string>
+    <string name="dialog_add_profile_title">เพิ่มเซิร์ฟเวอร์ / โปรไฟล์ใหม่</string>
+    <string name="dialog_import_title">นำเข้า Config (JSON หรือ lomavpn://)</string>
+    <string name="field_profile_name">ชื่อโปรไฟล์</string>
+    <string name="field_region_label">ภูมิภาค / คำอธิบายสั้น</string>
+    <string name="field_primary_dns">IP เซิร์ฟเวอร์ / DNS หลัก</string>
+    <string name="field_secondary_dns">DNS สำรอง (ไม่บังคับ)</string>
+    <string name="field_port">พอร์ต (ค่าเริ่มต้น 53)</string>
+    <string name="field_doh_url">DoH Endpoint URL (ไม่บังคับ)</string>
+    <string name="btn_save">บันทึก</string>
+    <string name="btn_cancel">ยกเลิก</string>
+    <string name="btn_share_config">คัดลอก Config</string>
+
+    <!-- Inspector Screen -->
+    <string name="inspector_title">ตรวจสอบทราฟฟิกและตัวกรอง</string>
+    <string name="filter_all">ทั้งหมด</string>
+    <string name="filter_encrypted">เข้ารหัสแล้ว</string>
+    <string name="filter_blocked">ถูกบล็อก</string>
+    <string name="btn_clear_logs">ล้างบันทึก</string>
+    <string name="empty_logs_title">ยังไม่มีบันทึกทราฟฟิก</string>
+    <string name="empty_logs_hint">เชื่อมต่อ VPN แล้วเปิดเบราว์เซอร์หรือแอปต่างๆ เพื่อดูคำขอโดเมนแบบเรียลไทม์</string>
+    <string name="custom_block_title">เพิ่มโดเมนที่ต้องการบล็อกเอง</string>
+    <string name="field_domain_hint">เช่น ads.example.com</string>
+    <string name="btn_add_domain">เพิ่ม</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">ตั้งค่าอุโมงค์ VPN</string>
+    <string name="setting_protocol_title">โปรโตคอลอุโมงค์</string>
+    <string name="protocol_doh_title">DNS-over-HTTPS (DoH)</string>
+    <string name="protocol_doh_desc">เข้ารหัสคำขอ DNS ผ่าน HTTPS TLS ปลอดภัยจากการดักฟัง</string>
+    <string name="protocol_udp_title">Fast UDP Tunnel</string>
+    <string name="protocol_udp_desc">ส่งแพ็กเก็ต UDP ผ่านซ็อกเก็ตป้องกันของระบบ ตอบสนองไว</string>
+    <string name="setting_mtu_title">ขนาดแพ็กเก็ต MTU</string>
+    <string name="setting_split_tunnel_title">แยกทราฟฟิกแอป (Split Tunneling)</string>
+    <string name="setting_split_tunnel_desc">เลือกแอปที่ไม่ต้องผ่านอุโมงค์ VPN (เช่น แอปธนาคาร)</string>
+    <string name="setting_privacy_title">นโยบายความเป็นส่วนตัว (Zero-Log)</string>
+    <string name="setting_privacy_desc">การประมวลผลแพ็กเก็ตและบันทึกทั้งหมดทำงานภายในเครื่องของคุณเท่านั้น ไม่มีการส่งข้อมูลออกไปยังเซิร์ฟเวอร์ภายนอก</string>
+    <string name="search_apps_hint">ค้นหาชื่อแอปหรือแพ็กเกจ…</string>
+
+    <!-- Notification & Permissions -->
+    <string name="vpn_notif_channel_name">สถานะการเชื่อมต่อ LomaVPN</string>
+    <string name="vpn_notif_title">LomaVPN กำลังทำงาน</string>
+    <string name="vpn_notif_disconnect">ตัดการเชื่อมต่อ</string>
+    <string name="vpn_permission_denied">กรุณาอนุญาตสิทธิ์การเชื่อมต่อ VPN จากระบบเพื่อเริ่มต้นใช้งาน</string>
+</resources>
