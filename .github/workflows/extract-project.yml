@@ -1,0 +1,40 @@
+name: Extract uploaded Android project
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/extract-project.yml"
+      - "lomavpn-dec-1-2026-4-31-15-pm.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Extract ZIP into repository
+        run: |
+          mkdir -p /tmp/vpn-project
+          unzip -o "lomavpn-dec-1-2026-4-31-15-pm.zip" -d /tmp/vpn-project
+          cp -a /tmp/vpn-project/. .
+          rm -rf /tmp/vpn-project
+
+      - name: Commit extracted source files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted changes to commit."
+            exit 0
+          fi
+          git commit -m "Extract Android VPN project source from ZIP"
+          git push
